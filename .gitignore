@@ -20,6 +20,8 @@
 !/RollCheck/public/index.html
 !/RollCheck/public/app.css
 !/RollCheck/public/app.js
+!/RollCheck/public/chat.js
+!/RollCheck/public/faq.js
 !/RollCheck/public/mark.svg
 !/RollCheck/public/valley.svg
 /RollCheck/deploy/*

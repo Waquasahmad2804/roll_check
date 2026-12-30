@@ -2,6 +2,12 @@
 
 A Hindi and English EPIC lookup for the Jharkhand SIR final roll published on 29 December 2026. It covers Jamshedpur West (AC 49) and Ichagarh (AC 50). The site distinguishes listed and deleted entries. [Download the official voter list from ECI](https://voters.eci.gov.in/download-eroll).
 
+## Voter help
+
+The Voter help button opens an English and Hindi FAQ chat. It matches questions locally, including common Hindi phrases typed in Latin letters. Chat works without an API key or external service. Closing it clears the conversation. Users can open official links themselves. The chat cannot read lookup results, submit forms or verify eligibility.
+
+Edit the answers, suggested questions and matching rules in `RollCheck/public/faq.js`. Review them against the [ECI voter portal](https://voters.eci.gov.in/), [registration guide](https://www.eci.gov.in/faq/en/how-to-register/) and [SIR clarification](https://www.eci.gov.in/eci/public/api/document?id=17556) when guidance changes. Run `npm test` and restart the Node service after updating the files.
+
 ## Render deployment
 
 Use a Node web service on the main branch. Keep `ROLL_KEY` in the Render environment. The build downloads the encrypted GitHub Release asset, authenticates and decrypts it, and checks the complete index before launch. The running service reads the local build output and does not fetch GitHub during a search.

@@ -4,6 +4,43 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {makeServer, search} from './server.mjs';
 import {seal, unseal} from './index-bundle.mjs';
+import {topics, links, answerFor} from './public/faq.js';
+
+for(const [id, topic] of Object.entries(topics)){
+  for(const lang of ['en','hi']){
+    const [prompt,answer]=topic[lang];
+    assert.equal(answerFor(prompt),id,prompt);
+    assert.ok(answer.length>40);
+  }
+  for(const next of topic.next)assert.ok(Object.hasOwn(topics,next),next);
+  for(const key of topic.links){
+    const [url,en,hi]=links[key];
+    assert.ok(en && hi && (url==='tel:1950'||/^https:\/\/(www|voters|electoralsearch)\.eci\.gov\.in\//.test(url)));
+  }
+}
+for(const [id,questions] of Object.entries({
+  missing:['my name is not there','मेरा नाम वोटर लिस्ट में नहीं है','mera naam list me nhi hai','I can’t find my name','No exact match'],
+  deleted:['marked deleted','मेरा नाम कट गया','sir me naam hat gaya'],
+  register:['how can i register myslef','वोटर आईडी कैसे बनाएं','voter id kaise banaye','फ़ॉर्म ६','add my name to the electoral roll'],
+  search:['am I registered?','नाम कैसे खोजें'],
+  correct:['my father’s name is wrong','जन्मतिथि कैसे सुधारें','नाम सही नहीं है'],
+  move:['I moved to a different state','पता कैसे बदलें','address change kaise kare'],
+  mobile:['OTP not received','मोबाइल नंबर कैसे जोड़ें'],
+  lost:['I lost my EPIC','कार्ड खो गया'],
+  remove:['my name is listed twice','मृत मतदाता का नाम कैसे हटाएँ'],
+  booth:['Where can I vote?','मेरा बूथ कहाँ है'],
+  status:['track form 6','आवेदन की स्थिति क्या है'],
+  eligible:['I am १७ years old'],
+  download:['e-EPIC download','वोटर कार्ड डाउनलोड'],
+  roll:['download the electoral roll','वोटर लिस्ट की पीडीएफ'],
+  unknown:['weather today','how to make tea','आज मौसम कैसा है']
+})){
+  for(const question of questions)assert.equal(answerFor(question),id,question);
+}
+assert.equal(answerFor('which documents?', 'register'),'documents');
+assert.equal(answerFor('which documents?', 'move'),'move');
+console.log('Passed bilingual voter help checks for '+Object.keys(topics).length+' topics.');
+
 const parts=['stations', 'metadata', 'index'].map(s=>Buffer.from(s));
 const bundle=seal(parts,'ab'.repeat(32));
 assert.deepEqual(unseal(bundle,'ab'.repeat(32)),parts);
@@ -37,7 +74,7 @@ await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.
 const get=(url,options)=>fetch('http://127.0.0.1:'+server.address().port+url,options);
 const post=(epic,headers={})=>get('/api/check',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({epic})});
 try {
-  for(const url of ['/','/app.css','/app.js','/valley.svg','/mark.svg','/healthz'])assert.equal((await get(url)).status,200);
+  for(const url of ['/','/app.css','/app.js','/chat.js','/faq.js','/valley.svg','/mark.svg','/healthz'])assert.equal((await get(url)).status,200);
   for(const url of ['/api/check','/private/roll.bin','/private/roll.key','/.env','/server.mjs','/api/check?epic=ABC1234567'])assert.equal((await get(url)).status,404);
   assert.equal((await post('bad')).status,400);
   assert.equal((await post(['ABC1234567'])).status,400);

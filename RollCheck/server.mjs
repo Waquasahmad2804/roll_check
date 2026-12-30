@@ -12,6 +12,8 @@ const rowSize = 22;
 const pages = new Map([
   ['/', ['text/html; charset=utf-8',load('public/index.html')]],
   ['/app.js', ['text/javascript; charset=utf-8',load('public/app.js')]],
+  ['/chat.js', ['text/javascript; charset=utf-8',load('public/chat.js')]],
+  ['/faq.js', ['text/javascript; charset=utf-8',load('public/faq.js')]],
   ['/app.css', ['text/css; charset=utf-8',load('public/app.css')]],
   ['/valley.svg', ['image/svg+xml',load('public/valley.svg')]],
   ['/mark.svg', ['image/svg+xml',load('public/mark.svg')]]
