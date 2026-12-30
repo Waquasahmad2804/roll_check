@@ -1,6 +1,6 @@
 # RollCheck
 
-A Hindi and English EPIC lookup for the Jharkhand SIR final roll published on 29 December 2026. It covers Jamshedpur West (AC 49) and Ichagarh (AC 50). The site distinguishes listed and deleted entries. For current registration, check [ECI electoral search](https://electoralsearch.eci.gov.in/).
+A Hindi and English EPIC lookup for the Jharkhand SIR final roll published on 29 December 2026. It covers Jamshedpur West (AC 49) and Ichagarh (AC 50). The site distinguishes listed and deleted entries. [Download the official voter list from ECI](https://voters.eci.gov.in/download-eroll).
 
 ## Render deployment
 

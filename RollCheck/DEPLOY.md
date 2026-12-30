@@ -47,7 +47,7 @@ Unzip the package in a private directory. Set `ROLL_KEY_FILE` to the absolute pa
 
 ## What the lookup means
 
-- The check covers 421 parts in AC 49 and 366 in AC 50. A listed card describes this publication only. For current registration, use [ECI electoral search](https://electoralsearch.eci.gov.in/).
+- The check covers 421 parts in AC 49 and 366 in AC 50. A listed card describes this publication only. [Download the official voter list from ECI](https://voters.eci.gov.in/download-eroll).
 - There are 577,264 printed cards, including 10,309 marked deleted. The 566,955 other cards match the active counts on all 787 cover pages. There are 569,902 distinct EPIC readings because some numbers occur twice. Where present, a listed entry appears first.
 - OCR can still misread a letter or digit. 65 uncertain rows return a verification notice without booth details. A missing result cannot prove that a voter is unregistered. The site is an independent lookup and does not determine eligibility.
 - The server receives the entire EPIC via an exact-match POST request. It uses an HMAC lookup key, numeric locations and status flags. The app stores no query history and sends no analytics. Do not enable request body logging, external session replay, caching or indexing of the API.
