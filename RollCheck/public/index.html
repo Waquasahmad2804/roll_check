@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f9f4"><title>RollCheck · Jharkhand SIR 2026</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><img src="/mark.svg" width="39" height="39" alt="">RollCheck</a>
+<div class="switch" role="group" aria-label="Language / भाषा"><button type="button" id="en" aria-pressed="true">English</button><button type="button" id="hi" aria-pressed="false" lang="hi">हिन्दी</button></div>
+</div></header>
+<main>
+<div class="wrap grid">
+<section class="intro">
+<p class="eyebrow"><span></span><b data-t="region">JHARKHAND</b><i></i><b data-t="roll">SIR 2026</b></p>
+<h1><span data-t="title">Am I on the</span> <em data-t="title2">voter list?</em></h1>
+<p class="sub" data-t="sub">Check the final electoral roll for Jamshedpur West and Ichagarh.</p>
+</section>
+<section class="panel" aria-labelledby="formTitle">
+<h2 id="formTitle" data-t="lookup">Voter lookup</h2>
+<p class="small" data-t="hint">Enter the EPIC number on your voter ID card.</p>
+<form id="form" novalidate autocomplete="off">
+<div class="label"><label for="epic" data-t="label">EPIC number</label><button class="help" type="button" id="help" aria-expanded="false" aria-controls="guide" data-t="help">Where do I find it?</button></div>
+<div id="guide" hidden><svg viewBox="0 0 112 72" width="98" aria-hidden="true"><rect x="1" y="1" width="110" height="70" rx="6" fill="white" stroke="#a6bfb4"/><rect x="8" y="9" width="38" height="5" fill="#7b9e98"/><rect x="51" y="6" width="56" height="12" rx="2" fill="#ffdf9e"/><text x="54" y="15" font-size="8" fill="#234" font-family="monospace">ABC1234567</text><rect x="8" y="23" width="31" height="39" rx="2" fill="#d9e9e6"/><circle cx="23" cy="36" r="8" fill="#84aaa2"/><path d="M12 57q1-21 23 0" fill="#84aaa2"/><path stroke="#abc5be" stroke-width="4" d="M47 28h48M47 38h40M47 48h52M47 58h31"/></svg><span data-t="guide">Look for 3 letters followed by 7 digits, usually near the top of your card.</span></div>
+<div class="entry">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.6"/><circle cx="8" cy="10" r="2"/><path d="M5 16c0-4 6-4 6 0m3-6h5m-5 4h4" stroke-linecap="round"/></svg>
+<input id="epic" type="text" aria-describedby="error" spellcheck="false" maxlength="22" autocapitalize="characters" placeholder="ABC1234567" required>
+<button type="button" id="clear" hidden aria-label="Clear">×</button>
+</div>
+<p id="error" role="alert" hidden></p>
+<button class="primary" type="submit"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><span data-t="search">Search voter list</span></button>
+</form>
+<div id="results" tabindex="-1" aria-live="polite" hidden></div>
+<p class="privacy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span data-t="privacy">Your search is saved.</span></p>
+</section>
+</div>
+<div class="art" aria-hidden="true"></div>
+</main>
+<footer><div class="wrap foot"><div><strong data-t="ind">Independent lookup</strong><span data-t="date">Based on the final roll published 29 December 2026.</span></div>
+<a href="https://electoralsearch.eci.gov.in/" target="_blank" rel="noopener noreferrer"><span data-t="verify">Verify on ECI</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12 12 4m-8 0h8v8"/></svg></a></div></footer>
+<noscript>Enable JavaScript to search. खोज के लिए जावास्क्रिप्ट चालू करें।</noscript>
+</body></html>

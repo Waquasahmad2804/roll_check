@@ -1,0 +1,10 @@
+{
+  "name": "rollcheck",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node RollCheck/server.mjs",
+    "test": "node RollCheck/test.mjs"
+  }
+}

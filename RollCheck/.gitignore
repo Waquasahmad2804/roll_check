@@ -1,0 +1,6 @@
+private/
+.env
+*.key
+*.log
+*.pdf
+node_modules/

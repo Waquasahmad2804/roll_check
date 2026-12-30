@@ -1,0 +1,44 @@
+# This workspace also holds the source rolls and local processing tools.
+# Allow only the site source, public assets and deployment files into Git.
+/*
+!/.gitignore
+!/README.md
+!/package.json
+!/package-lock.json
+!/RollCheck/
+
+/RollCheck/*
+!/RollCheck/.gitignore
+!/RollCheck/DEPLOY.md
+!/RollCheck/package.json
+!/RollCheck/package-lock.json
+!/RollCheck/*.mjs
+!/RollCheck/public/
+!/RollCheck/deploy/
+
+/RollCheck/public/*
+!/RollCheck/public/index.html
+!/RollCheck/public/app.css
+!/RollCheck/public/app.js
+!/RollCheck/public/mark.svg
+!/RollCheck/public/valley.svg
+/RollCheck/deploy/*
+!/RollCheck/deploy/Caddyfile.example
+!/RollCheck/deploy/rollcheck.service
+
+# Keep sensitive and generated files excluded at any depth.
+private/
+.eci/
+.extract/
+node_modules/
+.env*
+*.pdf
+*.PDF
+*.csv
+*.zip
+*.bin
+*.key
+*.pem
+*.log
+*.sqlite*
+*.db

@@ -1,0 +1,25 @@
+[Unit]
+Description=Jharkhand RollCheck
+After=network.target
+
+[Service]
+Type=simple
+User=rollcheck
+Group=rollcheck
+WorkingDirectory=/opt/rollcheck
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+Environment=TRUST_PROXY=1
+Environment=ROLL_KEY_FILE=/etc/rollcheck/roll.key
+ExecStart=/usr/bin/node /opt/rollcheck/server.mjs
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
