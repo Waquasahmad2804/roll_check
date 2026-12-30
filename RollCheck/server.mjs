@@ -44,10 +44,13 @@ export function search(code) {
   return results.sort((a,b)=>(a.review?2:+a.deleted)-(b.review?2:+b.deleted));
 }
 const limits=new Map();
+const render=process.env.RENDER==='true';
 const forwarded=process.env.TRUST_PROXY==='1';
 function client(req) {
   let ip=req.socket.remoteAddress;
-  if(forwarded && ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(ip)){
+  if(render && isIP(req.headers['cf-connecting-ip'])){
+    ip=req.headers['cf-connecting-ip'];
+  }else if(render || (forwarded && ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(ip))){
     const last=req.headers['x-forwarded-for']?.split(',').at(-1).trim();
     if(isIP(last))ip=last;
   }
@@ -98,6 +101,6 @@ export function makeServer(){
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const port=Number(process.env.PORT||3000);
-  const host=process.env.HOST||'127.0.0.1';
+  const host=process.env.HOST||(render?'0.0.0.0':'127.0.0.1');
   makeServer().listen(port,host,()=>console.log('RollCheck listening on '+host+':'+port));
 }

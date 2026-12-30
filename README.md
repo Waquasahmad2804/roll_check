@@ -2,7 +2,17 @@
 
 A Hindi and English EPIC lookup for the Jharkhand SIR final roll published on 29 December 2026. It covers Jamshedpur West (AC 49) and Ichagarh (AC 50). The site distinguishes listed and deleted entries. For current registration, check [ECI electoral search](https://electoralsearch.eci.gov.in/).
 
-## Deploy from GitHub
+## Render deployment
+
+Use a Node web service on the main branch. Keep `ROLL_KEY` in the Render environment. The build downloads the encrypted GitHub Release asset, authenticates and decrypts it, and checks the complete index before launch. The running service reads the local build output and does not fetch GitHub during a search.
+
+- Build command — `node RollCheck/index-bundle.mjs install && node RollCheck/test.mjs`
+- Start command — `node RollCheck/server.mjs`
+- Health check — `/healthz`
+
+To publish an updated index, run `node RollCheck/index-bundle.mjs pack` on the source computer. Keep the key private. Upload only the resulting `private/index.enc` to a new GitHub Release and update the versioned download URL in `index-bundle.mjs`. The pack command refuses to overwrite an existing bundle. Keep the previous release available for rollbacks.
+
+## Deploy from GitHub to a VPS
 
 Run the repository as a Node.js web service on a VPS with Node.js 22 or newer. The site uses a server endpoint for every search. GitHub Pages cannot run that endpoint.
 

@@ -3,6 +3,13 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {makeServer, search} from './server.mjs';
+import {seal, unseal} from './index-bundle.mjs';
+const parts=['stations', 'metadata', 'index'].map(s=>Buffer.from(s));
+const bundle=seal(parts,'ab'.repeat(32));
+assert.deepEqual(unseal(bundle,'ab'.repeat(32)),parts);
+assert.throws(()=>unseal(bundle,'cd'.repeat(32)));
+bundle[50]^=1;
+assert.throws(()=>unseal(bundle,'ab'.repeat(32)));
 const dataDir=process.env.ROLL_DATA_DIR || fileURLToPath(new URL('private/',import.meta.url));
 const read=n=>readFileSync(join(dataDir,n));
 const bytes=read('roll.bin'),meta=JSON.parse(read('manifest.json'));
@@ -42,5 +49,7 @@ try {
   assert.deepEqual(await res.json(),{matches:search('ABC1234567')});
   for(let i=0;i<3;i++)assert.equal((await post('XYZ0000000')).status,200);
   assert.equal((await post('XYZ0000000')).status,429);
+  const other=await post('XYZ0000000',{'cf-connecting-ip':'192.0.2.1'});
+  assert.equal(other.status,process.env.RENDER==='true'?200:429);
   console.log('Passed index, route, input and rate-limit checks for '+meta.rows+' entries in '+booths.size+' booths.');
 }finally{server.close()}
