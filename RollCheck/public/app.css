@@ -10,7 +10,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #da8527;outline-offset:3p
 button:disabled{opacity:.7;cursor:progress}
 a{color:var(--green);text-underline-offset:3px}
 .wrap{width:min(1120px,88%);margin-inline:auto}
-.bar,.brand,.switch,.foot,.foot div,.foot a,.label,.entry,.primary,.privacy,.eyebrow,#guide{display:flex;align-items:center}
+.bar,.brand,.switch,.foot,.foot div,.foot a,.label,.entry,.primary,.eyebrow,#guide{display:flex;align-items:center}
 .bar,.label,.foot{justify-content:space-between}
 header{background:#fffefa;border-bottom:1px solid #143e3217}
 .bar{height:84px}
@@ -44,7 +44,6 @@ input::placeholder{font-weight:400;color:#859693}
 #error{font-size:14px;color:#ae3e24;margin-top:9px}
 .primary{background:var(--green);color:white;width:100%;height:56px;border-radius:11px;font-weight:650;font-size:17px;justify-content:center;gap:11px;margin-top:18px;transition:background .17s}
 .primary:hover{background:#004c40}
-.privacy{color:#5a706a;justify-content:center;gap:7px;font-size:14px;margin-top:21px}
 .art{z-index:-1;position:absolute;bottom:0;width:100%;height:clamp(250px,34vh,450px);background:url("/valley.svg") center bottom/100% 100% no-repeat}
 .foot{padding:26px 0;font-size:14px;gap:16px}
 .foot div{color:var(--muted);gap:16px}
@@ -73,6 +72,6 @@ h2{font-size:25px}.small{margin:6px 0 22px;font-size:15px}.art{height:182px;widt
 .foot{align-items:flex-start;padding:20px 0;font-size:13px}.foot div{line-height:1.5}.foot a{padding-top:2px}
 }
 @media(max-width:480px){
-.grid{padding-top:34px;padding-bottom:132px}.panel{padding:23px 20px;margin-top:24px}.entry,.primary{height:53px}.privacy{margin-top:16px;font-size:13px}.label{font-size:14px}.help{font-size:13px}.art{height:148px;width:660px;left:24%;transform:translateX(-24%)}.sub{font-size:16px}.foot div{max-width:61%}#guide{flex-wrap:wrap}
+.grid{padding-top:34px;padding-bottom:132px}.panel{padding:23px 20px;margin-top:24px}.entry,.primary{height:53px}.label{font-size:14px}.help{font-size:13px}.art{height:148px;width:660px;left:24%;transform:translateX(-24%)}.sub{font-size:16px}.foot div{max-width:61%}#guide{flex-wrap:wrap}
 }
 @media(max-width:365px){.panel{padding-inline:14px}.brand{font-size:19px}.switch button{min-width:42px;padding-inline:8px}.entry{padding:0 10px;gap:8px}.foot{flex-wrap:wrap}.foot div{max-width:100%}.label{flex-wrap:wrap}}
